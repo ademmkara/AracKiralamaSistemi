@@ -1,0 +1,40 @@
+﻿@model List<AracKiralamaSistemi.Models.kiralananArac>
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "Kiralama İşlemleri";
+}
+
+<h2>Onaylanan Kiralama İşlemleri</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class=" table-dark">
+        <tr>
+            <th>Kiralama ID</th>
+            <th>Kiralayan</th>
+            <th>Email</th>
+            <th>Marka</th>
+            <th>Model</th>
+            <th>Plaka</th>
+            <th>Başlangıç</th>
+            <th>Bitiş</th>
+            <th>Durum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.kiralama_id</td>
+                <td>@item.kullanici_adi</td>
+                <td>@item.email</td>
+                <td>@item.marka</td>
+                <td>@item.model</td>
+                <td>@item.plaka</td>  
+                <td>@Convert.ToDateTime(item.baslangic_tarih).ToString("dd.MM.yyyy")</td>
+                <td>@Convert.ToDateTime(item.bitis_tarih).ToString("dd.MM.yyyy")</td>
+                <td><span class="badge bg-success">@item.kiralama_durumu</span></td>
+
+            </tr>
+        }
+    </tbody>
+</table>

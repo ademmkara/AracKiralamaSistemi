@@ -1,0 +1,127 @@
+﻿@model List<AracKiralamaSistemi.Models.musterilerFavori>
+@{
+    ViewBag.Title = "Favori Araçlarım";
+    Layout = "~/Views/Shared/_LayoutMusteri.cshtml";
+}
+<h2>Favorilerim</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">Henüz favori eklemediniz.</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var fav in Model)
+        {
+            var aracId = fav.id;
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="@(string.IsNullOrEmpty(fav.resim_url) ? Url.Content("~/Content/default-car.png") : fav.resim_url)"
+                         class="card-img-top"
+                         style="height:160px;object-fit:contain;background:#f8f9fa;" />
+
+                    <div class="card-body">
+                        <h5 class="card-title">@fav.marka @fav.model</h5>
+                        <p class="card-text">@fav.aciklama</p>
+                        <p class="card-text"><strong>Fiyat:</strong> ₺@fav.fiyat</p>
+
+                        <p class="card-text"><strong>Plaka:</strong> @fav.plaka</p>
+                        <p class="card-text"><strong>Puan:</strong> @fav.puan</p>
+                    </div>
+
+                    <div class="card-footer d-flex gap-2 justify-content-center">
+                        @* Favoriden çıkar *@
+                        @using (Html.BeginForm("FavoridenCikar", "Aracs", FormMethod.Post, new { @class = "d-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="aracId" value="@aracId" />
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="fa fa-heart-broken"></i> Favoriden Çıkar
+                            </button>
+                        }
+
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kirala_@aracId">Kirala</button>
+                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#incele_@aracId">İncele</button>
+                    </div>
+                </div>
+            </div>
+
+            @* Kirala Modal *@
+            <div class="modal fade" id="kirala_@aracId" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <form action="/Aracs/Rent" method="post">
+                        <input type="hidden" name="aracId" value="@aracId" />
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Kirala: @fav.marka @fav.model</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label>Başlangıç Tarihi:</label>
+                                    <input type="date" name="baslangic" class="form-control" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label>Bitiş Tarihi:</label>
+                                    <input type="date" name="bitis" class="form-control" required />
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="submit" class="btn btn-success">Kirala</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            @* İncele (Yorumlar) Modal *@
+            <div class="modal fade" id="incele_@aracId" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Yorumlar - @fav.marka @fav.model</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            @{
+                                var yorumlar = ViewBag.Yorumlar as Dictionary<int, List<AracKiralamaSistemi.Models.Yorumlar>>;
+                                var list = (yorumlar != null && yorumlar.ContainsKey(aracId))
+                                    ? yorumlar[aracId]
+                                    : new List<AracKiralamaSistemi.Models.Yorumlar>();
+                            }
+
+                            @if (list.Any())
+                            {
+                                <ul class="list-group">
+                                    @foreach (var y in list)
+                                    {
+                                        <li class="list-group-item">
+                                            <strong>Puan:</strong> @y.puan
+                                            <br />
+                                            <span>@y.yorum</span>
+                                            <span class="text-muted float-end">@y.tarih.ToString()</span>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning">Bu araç için henüz yorum bulunmuyor.</div>
+                            }
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

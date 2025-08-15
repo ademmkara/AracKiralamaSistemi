@@ -1,0 +1,221 @@
+﻿@model List<AracKiralamaSistemi.Models.Araclar>
+
+@{
+    ViewBag.Title = "Araçlarım";
+    Layout = "~/Views/Shared/_LayoutSatici.cshtml";
+}
+
+@* ARAMA YAPMA  *@
+@using (Html.BeginForm("Mine", "Aracs", FormMethod.Get, new { @class = "mb-3" }))
+{
+    <div class="input-group">
+        <input type="search"
+               name="q"
+               value="@ViewBag.Q"
+               class="form-control"
+               placeholder="Marka veya model ara (örn. Fiat, Egea)" />
+        <button class="btn btn-primary" type="submit">Ara</button>
+        <a href="@Url.Action("Mine", "Aracs")" class="btn btn-secondary">Sıfırla</a>
+    </div>
+
+}
+
+
+<h2 class="fw-bold">🚗 Araçlarım</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#yeniAracModal">
+        <i class="fas fa-plus"></i> Yeni Araç Ekle
+    </button>
+</div>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Mesaj"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">Henüz hiç araç eklemediniz.</div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Marka</th>
+                <th>Model</th>
+                <th>Plaka</th>
+                <th>Fiyat</th>
+                <th>Durum</th>
+                <th>Eklenme Tarihi</th>
+                <th>Son Bakım Tarihi</th>
+                <th>Sonraki Bakım Tarihi</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var arac in Model)
+            {
+                <tr>
+                    <td>@arac.id</td>
+                    <td>@arac.marka</td>
+                    <td>@arac.model</td>
+                    <td>@arac.plaka</td>
+                    <td>₺@arac.fiyat</td>
+                    <td>@arac.durum</td>
+                    <td>@Convert.ToDateTime(arac.eklenme_tarihi).ToString("dd.MM.yyyy")</td>
+                    <td>@Convert.ToDateTime(arac.sonBakim).ToString("dd.MM.yyyy")</td>
+                    <td>@Convert.ToDateTime(arac.sonBakim.Value.AddYears(1)).ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <a href="@Url.Action("ChangeStatus", "Aracs", new { id = arac.id })" class="btn btn-sm btn-primary">Durumu Değiştir</a>
+
+                        <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#guncelleModal_@arac.id">
+                            Bilgileri Güncelle
+                        </button>
+
+                        <a href="@Url.Action("Delete", "Aracs", new { id = arac.id })" class="btn btn-sm btn-danger" onclick="return confirm('Bu aracı silmek istediğinize emin misiniz?')">Sil</a>
+
+
+
+                    </td>
+                </tr>
+
+
+            }
+        </tbody>
+    </table>
+}
+
+
+<!-- Yeni Araç Ekle Modal -->
+<div class="modal fade" id="yeniAracModal" tabindex="-1" aria-labelledby="yeniAracModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @using (Html.BeginForm("Create", "Aracs", FormMethod.Post))
+            {
+                <div class="modal-header">
+                    <h5 class="modal-title" id="yeniAracModalLabel">Yeni Araç Ekle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        @Html.Label("Marka")
+                        @Html.TextBox("marka", null, new { @class = "form-control", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        @Html.Label("Model")
+                        @Html.TextBox("model", null, new { @class = "form-control", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        @Html.Label("Plaka")
+                        @Html.TextBox("plaka", null, new { @class = "form-control", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        @Html.Label("Fiyat (₺)")
+                        @Html.TextBox("fiyat", null, new { @class = "form-control", type = "number", step = "0.01", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        @Html.Label("Açıklama")
+                        @Html.TextArea("aciklama", null, new { @class = "form-control", rows = 2 })
+                    </div>
+                    <div class="mb-3">
+                        @Html.Label("Son Bakım Tarihi")
+                        @Html.TextArea("sonBakim", null, new { @class = "form-control", type = "date", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        @Html.Label("Resim URL")
+                        @Html.TextBox("resim_url", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Kaydet</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+@foreach (var arac in Model)
+{
+    <!-- Bilgileri Güncelle Modal -->
+    <div class="modal fade" id="guncelleModal_@arac.id" tabindex="-1" aria-labelledby="guncelleModalLabel@arac.id" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                @using (Html.BeginForm("Edit", "Aracs", FormMethod.Post))
+                {
+                    @Html.Hidden("id", arac.id)
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="guncelleModalLabel@arac.id">Araç Bilgilerini Güncelle</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="mb-2">
+                            @Html.Label("Marka")
+                            @Html.TextBox("marka", arac.marka, new { @class = "form-control", required = "required" })
+                        </div>
+                        <div class="mb-2">
+                            @Html.Label("Model")
+                            @Html.TextBox("model", arac.model, new { @class = "form-control", required = "required" })
+                        </div>
+                        <div class="mb-2">
+                            @Html.Label("Plaka")
+                            @Html.TextBox("plaka", arac.plaka, new { @class = "form-control", required = "required" })
+                        </div>
+                        <div class="mb-2">
+                            @Html.Label("Fiyat (₺)")
+                            @Html.TextBox("fiyat", arac.fiyat, new { @class = "form-control", type = "number", step = "0.01", required = "required" })
+                        </div>
+                        <div class="mb-2">
+                            @Html.Label("Açıklama")
+                            @Html.TextArea("aciklama", arac.aciklama, new { @class = "form-control", rows = 2 })
+                        </div>
+                        <div class="mb-2">
+                            @Html.Label("Resim URL")
+                            @Html.TextBox("resim_url", arac.resim_url, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Güncelle</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Yorum Modal -->
+    <div class="modal fade" id="yorumModal_@arac.id" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Yorumlar (Araç ID: @arac.id)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="yorumlarContainer@arac.id">
+                    <div class="text-center">Yorumlar yükleniyor...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+}

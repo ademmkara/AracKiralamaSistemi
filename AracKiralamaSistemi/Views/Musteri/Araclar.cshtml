@@ -1,0 +1,160 @@
+﻿@model List<AracKiralamaSistemi.Models.Araclar>
+
+@{
+    ViewBag.Title = "Araç Kirala";
+    Layout = "~/Views/Shared/_LayoutMusteri.cshtml";
+}
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<h2 class="mb-4">Müsait Araçlar</h2>
+
+
+@* ARAMA YAPMA  *@
+@using (Html.BeginForm("List", "Aracs", FormMethod.Get, new { @class = "mb-3" }))
+{
+    <div class="input-group">
+        <input type="search"
+               name="q"
+               value="@ViewBag.Q"
+               class="form-control"
+               placeholder="Marka veya model ara (örn. Fiat, Egea)" />
+        <button class="btn btn-primary" type="submit">Ara</button>
+        <a href="@Url.Action("List", "Aracs")" class="btn btn-secondary">Sıfırla</a>
+    </div>
+}
+
+
+
+
+
+<form method="get" action="/Aracs/List" class="mb-4">
+    <div class="input-group" style="width: 300px;">
+        <select name="siralama" class="form-select" onchange="this.form.submit()">
+            <option value="">Sıralama Seçin</option>
+            <option value="az" @(Request["siralama"] == "az" ? "selected" : "")>Alfabetik (A-Z)</option>
+            <option value="za" @(Request["siralama"] == "za" ? "selected" : "")>Alfabetik (Z-A)</option>
+            <option value="fiyat_desc" @(Request["siralama"] == "fiyat_desc" ? "selected" : "")>Fiyat(Azalan)</option>
+            <option value="fiyat_asc" @(Request["siralama"] == "fiyat_asc" ? "selected" : "")>Fiyat (Artan)</option>
+            <option value="puan_desc" @(Request["siralama"] == "puan_desc" ? "selected" : "")>Puan (Yüksekten Düşüğe)</option>
+            <option value="puan_asc" @(Request["siralama"] == "puan_asc" ? "selected" : "")>Puan (Düşükten Yükseğe)</option>
+        </select>
+    </div>
+</form>
+
+
+
+<div class="row">
+    @foreach (var arac in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="@(string.IsNullOrEmpty(arac.resim_url)
+                    ? Url.Content("~/Content/default-car.png")
+                    : arac.resim_url)"
+                     class="card-img-top" style="height: 160px; object-fit: contain; width: 100%; background-color: #f8f9fa;" />
+
+                <div class="card-body">
+                    <h5 class="card-title">@arac.marka @arac.model</h5>
+                    <p class="card-text">@arac.aciklama</p>
+                    <p class="card-text"><strong>Fiyat:</strong> ₺@arac.fiyat</p>
+                    <p class="card-text"><strong>Plaka:</strong> @arac.plaka</p>
+                    <p class="card-text"><strong>Puan:</strong> @arac.puan</p>
+                </div>
+                <div class="card-footer text-center">
+                    <form action="@Url.Action("FavoriEkle", "Aracs")" method="post" style="display:inline;">
+                        <input type="hidden" name="aracId" value="@arac.id" />
+                        <button type="submit" class="btn btn-light" title="Favorilere Ekle">
+                            <i class="fa fa-heart"></i>
+                        </button>
+                    </form>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal@(arac.id)">Kirala</button>
+                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#yorumModal_@arac.id">İncele</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Kirala Modal -->
+        <div class="modal fade" id="modal@(arac.id)" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <form action="@Url.Action("Rent", "Aracs")" method="post">
+                    <input type="hidden" name="aracId" value="@arac.id" />
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Kirala: @arac.marka @arac.model</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label>Başlangıç Tarihi:</label>
+                                <input type="date" name="baslangic" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label>Bitiş Tarihi:</label>
+                                <input type="date" name="bitis" class="form-control" required />
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-success">Kirala</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Yorum (İncele) Modal -->
+        <div class="modal fade" id="yorumModal_@arac.id" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Yorumlar - @arac.marka @arac.model</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        @{
+                            var yorumlar = ViewBag.Yorumlar as Dictionary<int, List<AracKiralamaSistemi.Models.Yorumlar>>;
+                            var aracYorumlari = yorumlar != null && yorumlar.ContainsKey(arac.id)
+                                ? yorumlar[arac.id]
+                                : new List<AracKiralamaSistemi.Models.Yorumlar>();
+                        }
+
+                        @if (aracYorumlari.Count > 0)
+                        {
+                            <ul class="list-group">
+                                @foreach (var yorum in aracYorumlari)
+                                {
+                                    <li class="list-group-item">
+                                        <strong>
+                                            Müşteri Puanı: @yorum.puan
+                                            <br />
+                                        </strong> Müşteri Yorumu: @yorum.yorum
+                                        <span class="text-muted float-end">@yorum.tarih.ToString()</span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">Bu araç için henüz yorum bulunmamaktadır.</div>
+                        }
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

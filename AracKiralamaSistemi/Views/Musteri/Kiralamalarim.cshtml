@@ -1,0 +1,119 @@
+﻿@model List<AracKiralamaSistemi.Models.kiralananArac>
+@{
+    ViewBag.Title = "Kiralama Geçmişi";
+    Layout = "~/Views/Shared/_LayoutMusteri.cshtml";
+}
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @TempData["Mesaj"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+
+<h2 class="mb-4">Kiralama Geçmişim</h2>
+
+<table class="table table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>Marka</th>
+            <th>Model</th>
+            <th>Plaka</th>
+            <th>Başlangıç</th>
+            <th>Bitiş</th>
+            <th>Durum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>@k.marka</td>
+                <td>@k.model</td>
+                <td>@k.plaka</td>
+                <td>@k.baslangic_tarih.ToShortDateString()</td>
+                <td>@k.bitis_tarih.ToShortDateString()</td>
+                <td>
+                    @if (k.kiralama_durumu == "Onaylandı")
+                    {
+                        <span class="badge bg-success">Onaylandı</span>
+                        <button class="btn btn-sm btn-outline-primary"
+                                onclick="openYorumModal(@k.kiralama_id, '@k.marka', '@k.model', @k.arac_id)">
+                            Yorum Yap
+                        </button>
+
+                    }
+
+                    else if (k.kiralama_durumu == "Beklemede")
+                    {
+                        <span class="badge bg-warning text-dark">Beklemede</span>
+                        using (Html.BeginForm("KiralamaIptalEt", "Kiralama", FormMethod.Post, new { @class = "d-inline", onsubmit = "return confirm('Kiralama talebini iptal etmek istiyor musunuz?');" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@k.kiralama_id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger ms-2">İptal Et</button>
+                        }
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">İptal</span>
+                    }
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+<script>
+    function openYorumModal(kiralamaId, marka, model, aracId) {
+        document.querySelector("input[name='kiralama_id']").value = kiralamaId;
+        document.querySelector("input[name='arac_id']").value = aracId;
+        document.getElementById("aracBilgiText").innerText = marka + " " + model;
+
+        var yorumModal = new bootstrap.Modal(document.getElementById('yorumModal'));
+        yorumModal.show();
+    }
+</script>
+
+
+
+
+<!-- YORUM MODAL -->
+<div class="modal fade" id="yorumModal" tabindex="-1" aria-labelledby="yorumModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @using (Html.BeginForm("YorumEkle", "Musteri", FormMethod.Post))
+            {
+                <div class="modal-header">
+                    <h5 class="modal-title" id="yorumModalLabel">Yorum Yap</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    @Html.Hidden("kiralama_id")
+                    @Html.Hidden("arac_id")
+
+                    <p><strong id="aracBilgiText"></strong> aracı için yorum yapıyorsunuz.</p>
+
+                    <div class="mb-3">
+                        <label for="puan">Puan (1-5)</label>
+                        <input type="number" name="puan" class="form-control" min="1" max="5" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="yorum_metni">Yorum</label>
+                        <textarea name="yorum_metni" class="form-control" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Gönder</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+

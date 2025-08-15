@@ -1,0 +1,63 @@
+﻿@model List<AracKiralamaSistemi.Models.kiralananArac>
+
+@{
+    ViewBag.Title = "Kiralama Talepleri";
+    Layout = "~/Views/Shared/_LayoutSatici.cshtml";
+}
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Mesaj"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+<h2 class="mb-4">📥 Kiralama Talepleri</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz bekleyen bir kiralama talebi yok.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Kullanıcı</th>
+                <th>Marka / Model</th>
+                <th>Plaka</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var talep in Model)
+            {
+                <tr>
+                    <td>@talep.kullanici_adi</td>
+                    <td>@talep.marka @talep.model</td>
+                    <td>@talep.plaka</td>
+                    <td>@talep.baslangic_tarih.ToString("dd.MM.yyyy")</td>
+                    <td>@talep.bitis_tarih.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        @using (Html.BeginForm("Onayla", "Kiralama", FormMethod.Post, new { @class = "d-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@talep.kiralama_id" />
+                            <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                        }
+
+                        @using (Html.BeginForm("Reddet", "Kiralama", FormMethod.Post, new { @class = "d-inline", onsubmit = "return confirm('Talebi silmek istiyor musunuz?');" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@talep.kiralama_id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Reddet</button>
+                        }
+
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

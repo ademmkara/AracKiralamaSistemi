@@ -1,0 +1,8 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+    ViewBag.Title = "Yetkisiz Erişim";
+}
+<div class="alert alert-danger mt-3">
+    <h5>Bu sayfaya erişim yetkiniz yok, Oturumunuz kapatıldı.</h5>
+    <a class="btn btn-primary mt-2" href="@Url.Action("Index", "Giris")">Anasayfa</a>
+</div>

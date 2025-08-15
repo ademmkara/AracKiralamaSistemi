@@ -1,0 +1,51 @@
+﻿@model List<AracKiralamaSistemi.Models.Araclar>
+@{
+    ViewBag.Title = "Araçlar";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="mt-4 mb-4">Araç Listesi</h2>
+
+
+@* ARAMA YAPMA  *@
+@using (Html.BeginForm("List", "Aracs", FormMethod.Get, new { @class = "mb-3" }))
+{
+    <div class="input-group">
+        <input type="search"
+               name="q"
+               value="@ViewBag.Q"
+               class="form-control"
+               placeholder="Marka veya model ara (örn. Fiat, Egea)" />
+        <button class="btn btn-primary" type="submit">Ara</button>
+        <a href="@Url.Action("List", "Aracs")" class="btn btn-secondary">Sıfırla</a>
+    </div>
+}
+<table class="table table-bordered table-hover">
+    <thead class=" table-dark">
+        <tr>
+            <th>Marka</th>
+            <th>Model</th>
+            <th>Plaka</th>
+            <th>Fiyat</th>
+            <th>Durum</th>
+            <th>Son Bakım Tarihi</th>
+            <th>Sonraki Bakım Tarihi</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.marka</td>
+                <td>@a.model</td>
+                <td>@a.plaka</td>
+                <td>@a.fiyat ₺</td>
+                <td>@a.durum</td>
+                <td>@Convert.ToDateTime(a.sonBakim).ToString("dd.MM.yyyy")</td>
+                <td>@Convert.ToDateTime(a.sonBakim.Value.AddYears(1)).ToString("dd.MM.yyyy")</td>
+                
+            </tr>
+        }
+    </tbody>
+</table>

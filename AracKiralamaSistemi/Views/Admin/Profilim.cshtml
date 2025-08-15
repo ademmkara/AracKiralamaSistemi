@@ -1,0 +1,104 @@
+﻿@model AracKiralamaSistemi.Models.Kullanicilar
+
+@{
+    ViewBag.Title = "Profilim";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @TempData["Mesaj"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
+
+<h2 class="mb-4">👤 Profil Bilgilerim</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Kullanıcı Adı</th>
+        <td>@Model.kullanici_adi</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.email</td>
+    </tr>
+    <tr>
+        <th>Rol</th>
+        <td>@Model.rol</td>
+    </tr>
+    <tr>
+        <th>Kayıt Tarihi</th>
+        <td>@Convert.ToDateTime(Model.kayit_tarihi).ToString("dd.MM.yyyy HH:mm")</td>
+    </tr>
+</table>
+
+<div class="text-end">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#profilGuncelleModal">
+        Bilgileri Güncelle
+    </button>
+</div>
+
+<!-- PROFİL GÜNCELLEME MODAL -->
+<div class="modal fade" id="profilGuncelleModal" tabindex="-1" aria-labelledby="profilGuncelleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @using (Html.BeginForm("ProfilimiGuncelle", "Admin", FormMethod.Post))
+            {
+                @Html.HiddenFor(m => m.id)
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Profil Güncelle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.kullanici_adi)
+                        @Html.TextBoxFor(m => m.kullanici_adi, new { @class = "form-control", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.email)
+                        @Html.TextBoxFor(m => m.email, new { @class = "form-control", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        @Html.Label("Rol")
+                        <input class="form-control" value="@Model.rol" disabled />
+                    </div>
+                    <div class="mb-3">
+                        @Html.Label("Kayıt Tarihi")
+                        <input class="form-control" value="@Convert.ToDateTime(Model.kayit_tarihi).ToString("dd.MM.yyyy HH:mm")" disabled />
+                    </div>
+
+                    <!-- Şifre Değiştir Bölümü -->
+                    <hr />
+                    <button type="button" class="btn btn-sm btn-outline-danger mb-2" data-bs-toggle="collapse" data-bs-target="#sifreGuncelleBolumu">
+                        Şifre Değiştir
+                    </button>
+
+                    <div class="collapse" id="sifreGuncelleBolumu">
+                        <div class="mb-3">
+                            <label>Eski Şifre</label>
+                            <input type="password" name="eskiSifre" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label>Yeni Şifre</label>
+                            <input type="password" name="yeniSifre" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label>Yeni Şifre (Tekrar)</label>
+                            <input type="password" name="yeniSifreTekrar" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Kaydet</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

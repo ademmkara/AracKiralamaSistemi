@@ -1,0 +1,1002 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AraçKiralamaModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Araclar">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="satici_id" Type="int" Nullable="false" />
+          <Property Name="marka" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="model" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="plaka" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="fiyat" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="durum" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="resim_url" Type="nvarchar" MaxLength="255" />
+          <Property Name="aciklama" Type="text" />
+          <Property Name="eklenme_tarihi" Type="datetime" />
+          <Property Name="puan" Type="decimal" Precision="3" Scale="2" />
+          <Property Name="sonBakim" Type="datetime" />
+        </EntityType>
+        <EntityType Name="BakimKayitlari">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="arac_id" Type="int" Nullable="false" />
+          <Property Name="satici_id" Type="int" Nullable="false" />
+          <Property Name="aciklama" Type="text" Nullable="false" />
+          <Property Name="bakim_tarihi" Type="date" Nullable="false" />
+          <Property Name="sonrakiBakim_tarihi" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KiralamaIslemleri">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="arac_id" Type="int" Nullable="false" />
+          <Property Name="kullanici_id" Type="int" Nullable="false" />
+          <Property Name="baslangic_tarih" Type="date" Nullable="false" />
+          <Property Name="bitis_tarih" Type="date" Nullable="false" />
+          <Property Name="durum" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="olusturma_tarihi" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Kullanicilar">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="kullanici_adi" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="sifre" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="rol" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="kayit_tarihi" Type="datetime" />
+        </EntityType>
+        <EntityType Name="MusteriFavori">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="musteri_id" Type="int" Nullable="false" />
+          <Property Name="arac_id" Type="int" Nullable="false" />
+          <Property Name="eklenme_tarihi" Type="datetime" />
+        </EntityType>
+        <EntityType Name="OdemeIslemleri">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="kiralama_id" Type="int" Nullable="false" />
+          <Property Name="odeme_yontemi" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="tutar" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="odeme_tarihi" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Yorumlar">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="arac_id" Type="int" Nullable="false" />
+          <Property Name="kullanici_id" Type="int" Nullable="false" />
+          <Property Name="yorum" Type="nvarchar(max)" />
+          <Property Name="puan" Type="int" />
+          <Property Name="tarih" Type="datetime" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'AraçKiralamaSistemi.dbo.kiralananArac' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="kiralananArac">
+          <Key>
+            <PropertyRef Name="kiralama_id" />
+            <PropertyRef Name="kullanici_id" />
+            <PropertyRef Name="kullanici_adi" />
+            <PropertyRef Name="email" />
+            <PropertyRef Name="arac_id" />
+            <PropertyRef Name="marka" />
+            <PropertyRef Name="model" />
+            <PropertyRef Name="plaka" />
+            <PropertyRef Name="fiyat" />
+            <PropertyRef Name="durum" />
+            <PropertyRef Name="baslangic_tarih" />
+            <PropertyRef Name="bitis_tarih" />
+            <PropertyRef Name="kiralama_durumu" />
+            <PropertyRef Name="satici_id" />
+            <PropertyRef Name="satici_adi" />
+          </Key>
+          <Property Name="kiralama_id" Type="int" Nullable="false" />
+          <Property Name="kullanici_id" Type="int" Nullable="false" />
+          <Property Name="kullanici_adi" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="arac_id" Type="int" Nullable="false" />
+          <Property Name="marka" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="model" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="plaka" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="fiyat" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="durum" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="resim_url" Type="nvarchar" MaxLength="255" />
+          <Property Name="aciklama" Type="text" />
+          <Property Name="eklenme_tarihi" Type="datetime" />
+          <Property Name="baslangic_tarih" Type="date" Nullable="false" />
+          <Property Name="bitis_tarih" Type="date" Nullable="false" />
+          <Property Name="kiralama_durumu" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="kiralama_tarihi" Type="datetime" />
+          <Property Name="satici_id" Type="int" Nullable="false" />
+          <Property Name="satici_adi" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'AraçKiralamaSistemi.dbo.musterilerFavori' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="musterilerFavori">
+          <Key>
+            <PropertyRef Name="musteri_id" />
+            <PropertyRef Name="id" />
+            <PropertyRef Name="satici_id" />
+            <PropertyRef Name="marka" />
+            <PropertyRef Name="model" />
+            <PropertyRef Name="plaka" />
+            <PropertyRef Name="fiyat" />
+            <PropertyRef Name="durum" />
+          </Key>
+          <Property Name="musteri_id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="satici_id" Type="int" Nullable="false" />
+          <Property Name="marka" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="model" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="plaka" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="fiyat" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="durum" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="resim_url" Type="nvarchar" MaxLength="255" />
+          <Property Name="aciklama" Type="text" />
+          <Property Name="eklenme_tarihi" Type="datetime" />
+          <Property Name="puan" Type="decimal" Precision="3" Scale="2" />
+          <Property Name="sonBakim" Type="datetime" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'AraçKiralamaSistemi.dbo.odemeDetay' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="odemeDetay">
+          <Key>
+            <PropertyRef Name="odeme_id" />
+            <PropertyRef Name="odeme_yontemi" />
+            <PropertyRef Name="tutar" />
+            <PropertyRef Name="kiralama_id" />
+            <PropertyRef Name="baslangic_tarih" />
+            <PropertyRef Name="bitis_tarih" />
+            <PropertyRef Name="kullanici_adi" />
+            <PropertyRef Name="email" />
+            <PropertyRef Name="arac_id" />
+            <PropertyRef Name="satici_id" />
+            <PropertyRef Name="marka" />
+            <PropertyRef Name="model" />
+            <PropertyRef Name="plaka" />
+          </Key>
+          <Property Name="odeme_id" Type="int" Nullable="false" />
+          <Property Name="odeme_yontemi" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="tutar" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="odeme_tarihi" Type="datetime" />
+          <Property Name="kiralama_id" Type="int" Nullable="false" />
+          <Property Name="baslangic_tarih" Type="date" Nullable="false" />
+          <Property Name="bitis_tarih" Type="date" Nullable="false" />
+          <Property Name="kullanici_adi" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="arac_id" Type="int" Nullable="false" />
+          <Property Name="satici_id" Type="int" Nullable="false" />
+          <Property Name="marka" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="model" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="plaka" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Araclar__satici___37A5467C">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Araclar">
+              <PropertyRef Name="satici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Araclar__satici___3D5E1FD2">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Araclar">
+              <PropertyRef Name="satici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BakimKayi__arac___160F4887">
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="1" />
+          <End Role="BakimKayitlari" Type="Self.BakimKayitlari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Araclar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="BakimKayitlari">
+              <PropertyRef Name="arac_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BakimKayi__satic__17036CC0">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="BakimKayitlari" Type="Self.BakimKayitlari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="BakimKayitlari">
+              <PropertyRef Name="satici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KiralamaI__arac___38996AB5">
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="1" />
+          <End Role="KiralamaIslemleri" Type="Self.KiralamaIslemleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Araclar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KiralamaIslemleri">
+              <PropertyRef Name="arac_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KiralamaI__kulla__398D8EEE">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="KiralamaIslemleri" Type="Self.KiralamaIslemleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KiralamaIslemleri">
+              <PropertyRef Name="kullanici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MusteriFa__arac___3E1D39E1">
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="1" />
+          <End Role="MusteriFavori" Type="Self.MusteriFavori" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Araclar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="MusteriFavori">
+              <PropertyRef Name="arac_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MusteriFa__muste__3D2915A8">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="MusteriFavori" Type="Self.MusteriFavori" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="MusteriFavori">
+              <PropertyRef Name="musteri_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OdemeIsle__kiral__3A81B327">
+          <End Role="KiralamaIslemleri" Type="Self.KiralamaIslemleri" Multiplicity="1" />
+          <End Role="OdemeIslemleri" Type="Self.OdemeIslemleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KiralamaIslemleri">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="OdemeIslemleri">
+              <PropertyRef Name="kiralama_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Yorumlar__arac_i__71D1E811">
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="1" />
+          <End Role="Yorumlar" Type="Self.Yorumlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Araclar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Yorumlar">
+              <PropertyRef Name="arac_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Yorumlar__kullan__72C60C4A">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="Yorumlar" Type="Self.Yorumlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Yorumlar">
+              <PropertyRef Name="kullanici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="AraçKiralamaModelStoreContainer">
+          <EntitySet Name="Araclar" EntityType="Self.Araclar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BakimKayitlari" EntityType="Self.BakimKayitlari" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KiralamaIslemleri" EntityType="Self.KiralamaIslemleri" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kullanicilar" EntityType="Self.Kullanicilar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MusteriFavori" EntityType="Self.MusteriFavori" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OdemeIslemleri" EntityType="Self.OdemeIslemleri" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Yorumlar" EntityType="Self.Yorumlar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="kiralananArac" EntityType="Self.kiralananArac" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [kiralananArac].[kiralama_id] AS [kiralama_id], 
+    [kiralananArac].[kullanici_id] AS [kullanici_id], 
+    [kiralananArac].[kullanici_adi] AS [kullanici_adi], 
+    [kiralananArac].[email] AS [email], 
+    [kiralananArac].[arac_id] AS [arac_id], 
+    [kiralananArac].[marka] AS [marka], 
+    [kiralananArac].[model] AS [model], 
+    [kiralananArac].[plaka] AS [plaka], 
+    [kiralananArac].[fiyat] AS [fiyat], 
+    [kiralananArac].[durum] AS [durum], 
+    [kiralananArac].[resim_url] AS [resim_url], 
+    [kiralananArac].[aciklama] AS [aciklama], 
+    [kiralananArac].[eklenme_tarihi] AS [eklenme_tarihi], 
+    [kiralananArac].[baslangic_tarih] AS [baslangic_tarih], 
+    [kiralananArac].[bitis_tarih] AS [bitis_tarih], 
+    [kiralananArac].[kiralama_durumu] AS [kiralama_durumu], 
+    [kiralananArac].[kiralama_tarihi] AS [kiralama_tarihi], 
+    [kiralananArac].[satici_id] AS [satici_id], 
+    [kiralananArac].[satici_adi] AS [satici_adi]
+    FROM [dbo].[kiralananArac] AS [kiralananArac]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="musterilerFavori" EntityType="Self.musterilerFavori" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [musterilerFavori].[musteri_id] AS [musteri_id], 
+    [musterilerFavori].[id] AS [id], 
+    [musterilerFavori].[satici_id] AS [satici_id], 
+    [musterilerFavori].[marka] AS [marka], 
+    [musterilerFavori].[model] AS [model], 
+    [musterilerFavori].[plaka] AS [plaka], 
+    [musterilerFavori].[fiyat] AS [fiyat], 
+    [musterilerFavori].[durum] AS [durum], 
+    [musterilerFavori].[resim_url] AS [resim_url], 
+    [musterilerFavori].[aciklama] AS [aciklama], 
+    [musterilerFavori].[eklenme_tarihi] AS [eklenme_tarihi], 
+    [musterilerFavori].[puan] AS [puan], 
+    [musterilerFavori].[sonBakim] AS [sonBakim]
+    FROM [dbo].[musterilerFavori] AS [musterilerFavori]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="odemeDetay" EntityType="Self.odemeDetay" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [odemeDetay].[odeme_id] AS [odeme_id], 
+    [odemeDetay].[odeme_yontemi] AS [odeme_yontemi], 
+    [odemeDetay].[tutar] AS [tutar], 
+    [odemeDetay].[odeme_tarihi] AS [odeme_tarihi], 
+    [odemeDetay].[kiralama_id] AS [kiralama_id], 
+    [odemeDetay].[baslangic_tarih] AS [baslangic_tarih], 
+    [odemeDetay].[bitis_tarih] AS [bitis_tarih], 
+    [odemeDetay].[kullanici_adi] AS [kullanici_adi], 
+    [odemeDetay].[email] AS [email], 
+    [odemeDetay].[arac_id] AS [arac_id], 
+    [odemeDetay].[satici_id] AS [satici_id], 
+    [odemeDetay].[marka] AS [marka], 
+    [odemeDetay].[model] AS [model], 
+    [odemeDetay].[plaka] AS [plaka]
+    FROM [dbo].[odemeDetay] AS [odemeDetay]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK__Araclar__satici___37A5467C" Association="Self.FK__Araclar__satici___37A5467C">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="Araclar" EntitySet="Araclar" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Araclar__satici___3D5E1FD2" Association="Self.FK__Araclar__satici___3D5E1FD2">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="Araclar" EntitySet="Araclar" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BakimKayi__arac___160F4887" Association="Self.FK__BakimKayi__arac___160F4887">
+            <End Role="Araclar" EntitySet="Araclar" />
+            <End Role="BakimKayitlari" EntitySet="BakimKayitlari" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BakimKayi__satic__17036CC0" Association="Self.FK__BakimKayi__satic__17036CC0">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="BakimKayitlari" EntitySet="BakimKayitlari" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KiralamaI__arac___38996AB5" Association="Self.FK__KiralamaI__arac___38996AB5">
+            <End Role="Araclar" EntitySet="Araclar" />
+            <End Role="KiralamaIslemleri" EntitySet="KiralamaIslemleri" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KiralamaI__kulla__398D8EEE" Association="Self.FK__KiralamaI__kulla__398D8EEE">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="KiralamaIslemleri" EntitySet="KiralamaIslemleri" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MusteriFa__arac___3E1D39E1" Association="Self.FK__MusteriFa__arac___3E1D39E1">
+            <End Role="Araclar" EntitySet="Araclar" />
+            <End Role="MusteriFavori" EntitySet="MusteriFavori" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MusteriFa__muste__3D2915A8" Association="Self.FK__MusteriFa__muste__3D2915A8">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="MusteriFavori" EntitySet="MusteriFavori" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OdemeIsle__kiral__3A81B327" Association="Self.FK__OdemeIsle__kiral__3A81B327">
+            <End Role="KiralamaIslemleri" EntitySet="KiralamaIslemleri" />
+            <End Role="OdemeIslemleri" EntitySet="OdemeIslemleri" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Yorumlar__arac_i__71D1E811" Association="Self.FK__Yorumlar__arac_i__71D1E811">
+            <End Role="Araclar" EntitySet="Araclar" />
+            <End Role="Yorumlar" EntitySet="Yorumlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Yorumlar__kullan__72C60C4A" Association="Self.FK__Yorumlar__kullan__72C60C4A">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="Yorumlar" EntitySet="Yorumlar" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AraçKiralamaModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Araclar">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="satici_id" Type="Int32" Nullable="false" />
+          <Property Name="marka" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="model" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="plaka" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="fiyat" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="durum" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="resim_url" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="aciklama" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="eklenme_tarihi" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Kullanicilar" Relationship="Self.FK__Araclar__satici___37A5467C" FromRole="Araclar" ToRole="Kullanicilar" />
+          <NavigationProperty Name="Kullanicilar1" Relationship="Self.FK__Araclar__satici___3D5E1FD2" FromRole="Araclar" ToRole="Kullanicilar" />
+          <NavigationProperty Name="BakimKayitlari" Relationship="Self.FK__BakimKayi__arac___3B75D760" FromRole="Araclar" ToRole="BakimKayitlari" />
+          <NavigationProperty Name="KiralamaIslemleri" Relationship="Self.FK__KiralamaI__arac___38996AB5" FromRole="Araclar" ToRole="KiralamaIslemleri" />
+          <NavigationProperty Name="Yorumlar" Relationship="AraçKiralamaModel.FK__Yorumlar__arac_i__71D1E811" FromRole="Araclar" ToRole="Yorumlar" />
+          <Property Name="puan" Type="Decimal" Precision="3" Scale="2" />
+          <Property Name="sonBakim" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="MusteriFavori" Relationship="AraçKiralamaModel.FK__MusteriFa__arac___3E1D39E1" FromRole="Araclar" ToRole="MusteriFavori" />
+        </EntityType>
+        <EntityType Name="BakimKayitlari">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="arac_id" Type="Int32" Nullable="false" />
+          <Property Name="satici_id" Type="Int32" Nullable="false" />
+          <Property Name="aciklama" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="bakim_tarihi" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Araclar" Relationship="Self.FK__BakimKayi__arac___3B75D760" FromRole="BakimKayitlari" ToRole="Araclar" />
+          <NavigationProperty Name="Kullanicilar" Relationship="Self.FK__BakimKayi__satic__3C69FB99" FromRole="BakimKayitlari" ToRole="Kullanicilar" />
+          <Property Name="sonrakiBakim_tarihi" Type="DateTime" Nullable="false" Precision="0" />
+        </EntityType>
+        <EntityType Name="KiralamaIslemleri">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="arac_id" Type="Int32" Nullable="false" />
+          <Property Name="kullanici_id" Type="Int32" Nullable="false" />
+          <Property Name="baslangic_tarih" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="bitis_tarih" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="durum" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="olusturma_tarihi" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Araclar" Relationship="Self.FK__KiralamaI__arac___38996AB5" FromRole="KiralamaIslemleri" ToRole="Araclar" />
+          <NavigationProperty Name="Kullanicilar" Relationship="Self.FK__KiralamaI__kulla__398D8EEE" FromRole="KiralamaIslemleri" ToRole="Kullanicilar" />
+          <NavigationProperty Name="OdemeIslemleri" Relationship="Self.FK__OdemeIsle__kiral__3A81B327" FromRole="KiralamaIslemleri" ToRole="OdemeIslemleri" />
+        </EntityType>
+        <EntityType Name="Kullanicilar">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="kullanici_adi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="sifre" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="rol" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="kayit_tarihi" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Araclar" Relationship="Self.FK__Araclar__satici___37A5467C" FromRole="Kullanicilar" ToRole="Araclar" />
+          <NavigationProperty Name="Araclar1" Relationship="Self.FK__Araclar__satici___3D5E1FD2" FromRole="Kullanicilar" ToRole="Araclar" />
+          <NavigationProperty Name="BakimKayitlari" Relationship="Self.FK__BakimKayi__satic__3C69FB99" FromRole="Kullanicilar" ToRole="BakimKayitlari" />
+          <NavigationProperty Name="KiralamaIslemleri" Relationship="Self.FK__KiralamaI__kulla__398D8EEE" FromRole="Kullanicilar" ToRole="KiralamaIslemleri" />
+          <NavigationProperty Name="Yorumlar" Relationship="AraçKiralamaModel.FK__Yorumlar__kullan__72C60C4A" FromRole="Kullanicilar" ToRole="Yorumlar" />
+          <NavigationProperty Name="MusteriFavori" Relationship="AraçKiralamaModel.FK__MusteriFa__muste__3D2915A8" FromRole="Kullanicilar" ToRole="MusteriFavori" />
+        </EntityType>
+        <EntityType Name="OdemeIslemleri">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="kiralama_id" Type="Int32" Nullable="false" />
+          <Property Name="odeme_yontemi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="tutar" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="odeme_tarihi" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="KiralamaIslemleri" Relationship="Self.FK__OdemeIsle__kiral__3A81B327" FromRole="OdemeIslemleri" ToRole="KiralamaIslemleri" />
+        </EntityType>
+        <EntityType Name="kiralananArac">
+          <Key>
+            <PropertyRef Name="kiralama_id" />
+            <PropertyRef Name="kullanici_id" />
+            <PropertyRef Name="kullanici_adi" />
+            <PropertyRef Name="email" />
+            <PropertyRef Name="arac_id" />
+            <PropertyRef Name="marka" />
+            <PropertyRef Name="model" />
+            <PropertyRef Name="plaka" />
+            <PropertyRef Name="fiyat" />
+            <PropertyRef Name="durum" />
+            <PropertyRef Name="baslangic_tarih" />
+            <PropertyRef Name="bitis_tarih" />
+            <PropertyRef Name="kiralama_durumu" />
+            <PropertyRef Name="satici_id" />
+            <PropertyRef Name="satici_adi" />
+          </Key>
+          <Property Name="kiralama_id" Type="Int32" Nullable="false" />
+          <Property Name="kullanici_id" Type="Int32" Nullable="false" />
+          <Property Name="kullanici_adi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="arac_id" Type="Int32" Nullable="false" />
+          <Property Name="marka" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="model" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="plaka" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="fiyat" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="durum" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="resim_url" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="aciklama" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="eklenme_tarihi" Type="DateTime" Precision="3" />
+          <Property Name="baslangic_tarih" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="bitis_tarih" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="kiralama_durumu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="kiralama_tarihi" Type="DateTime" Precision="3" />
+          <Property Name="satici_id" Type="Int32" Nullable="false" />
+          <Property Name="satici_adi" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK__Araclar__satici___37A5467C">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Araclar">
+              <PropertyRef Name="satici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Araclar__satici___3D5E1FD2">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Araclar">
+              <PropertyRef Name="satici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BakimKayi__arac___3B75D760">
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="1" />
+          <End Role="BakimKayitlari" Type="Self.BakimKayitlari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Araclar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="BakimKayitlari">
+              <PropertyRef Name="arac_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KiralamaI__arac___38996AB5">
+          <End Role="Araclar" Type="Self.Araclar" Multiplicity="1" />
+          <End Role="KiralamaIslemleri" Type="Self.KiralamaIslemleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Araclar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KiralamaIslemleri">
+              <PropertyRef Name="arac_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BakimKayi__satic__3C69FB99">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="BakimKayitlari" Type="Self.BakimKayitlari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="BakimKayitlari">
+              <PropertyRef Name="satici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KiralamaI__kulla__398D8EEE">
+          <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+          <End Role="KiralamaIslemleri" Type="Self.KiralamaIslemleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KiralamaIslemleri">
+              <PropertyRef Name="kullanici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OdemeIsle__kiral__3A81B327">
+          <End Role="KiralamaIslemleri" Type="Self.KiralamaIslemleri" Multiplicity="1" />
+          <End Role="OdemeIslemleri" Type="Self.OdemeIslemleri" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KiralamaIslemleri">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="OdemeIslemleri">
+              <PropertyRef Name="kiralama_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="AraçKiralamaSistemiEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Araclar" EntityType="Self.Araclar" />
+          <EntitySet Name="BakimKayitlari" EntityType="Self.BakimKayitlari" />
+          <EntitySet Name="KiralamaIslemleri" EntityType="Self.KiralamaIslemleri" />
+          <EntitySet Name="Kullanicilar" EntityType="Self.Kullanicilar" />
+          <EntitySet Name="OdemeIslemleri" EntityType="Self.OdemeIslemleri" />
+          <EntitySet Name="kiralananArac" EntityType="Self.kiralananArac" />
+          <AssociationSet Name="FK__Araclar__satici___37A5467C" Association="Self.FK__Araclar__satici___37A5467C">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="Araclar" EntitySet="Araclar" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Araclar__satici___3D5E1FD2" Association="Self.FK__Araclar__satici___3D5E1FD2">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="Araclar" EntitySet="Araclar" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BakimKayi__arac___3B75D760" Association="Self.FK__BakimKayi__arac___3B75D760">
+            <End Role="Araclar" EntitySet="Araclar" />
+            <End Role="BakimKayitlari" EntitySet="BakimKayitlari" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KiralamaI__arac___38996AB5" Association="Self.FK__KiralamaI__arac___38996AB5">
+            <End Role="Araclar" EntitySet="Araclar" />
+            <End Role="KiralamaIslemleri" EntitySet="KiralamaIslemleri" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BakimKayi__satic__3C69FB99" Association="Self.FK__BakimKayi__satic__3C69FB99">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="BakimKayitlari" EntitySet="BakimKayitlari" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KiralamaI__kulla__398D8EEE" Association="Self.FK__KiralamaI__kulla__398D8EEE">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="KiralamaIslemleri" EntitySet="KiralamaIslemleri" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OdemeIsle__kiral__3A81B327" Association="Self.FK__OdemeIsle__kiral__3A81B327">
+            <End Role="KiralamaIslemleri" EntitySet="KiralamaIslemleri" />
+            <End Role="OdemeIslemleri" EntitySet="OdemeIslemleri" />
+          </AssociationSet>
+          <EntitySet Name="Yorumlar" EntityType="AraçKiralamaModel.Yorumlar" />
+          <EntitySet Name="odemeDetay" EntityType="AraçKiralamaModel.odemeDetay" />
+          <AssociationSet Name="FK__Yorumlar__arac_i__71D1E811" Association="AraçKiralamaModel.FK__Yorumlar__arac_i__71D1E811">
+            <End Role="Araclar" EntitySet="Araclar" />
+            <End Role="Yorumlar" EntitySet="Yorumlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Yorumlar__kullan__72C60C4A" Association="AraçKiralamaModel.FK__Yorumlar__kullan__72C60C4A">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="Yorumlar" EntitySet="Yorumlar" />
+          </AssociationSet>
+          <EntitySet Name="MusteriFavori" EntityType="AraçKiralamaModel.MusteriFavori" />
+          <EntitySet Name="musterilerFavori" EntityType="AraçKiralamaModel.musterilerFavori" />
+          <AssociationSet Name="FK__MusteriFa__arac___3E1D39E1" Association="AraçKiralamaModel.FK__MusteriFa__arac___3E1D39E1">
+            <End Role="Araclar" EntitySet="Araclar" />
+            <End Role="MusteriFavori" EntitySet="MusteriFavori" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MusteriFa__muste__3D2915A8" Association="AraçKiralamaModel.FK__MusteriFa__muste__3D2915A8">
+            <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+            <End Role="MusteriFavori" EntitySet="MusteriFavori" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Yorumlar">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="arac_id" Type="Int32" Nullable="false" />
+          <Property Name="kullanici_id" Type="Int32" Nullable="false" />
+          <Property Name="yorum" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="puan" Type="Int32" />
+          <Property Name="tarih" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Araclar" Relationship="AraçKiralamaModel.FK__Yorumlar__arac_i__71D1E811" FromRole="Yorumlar" ToRole="Araclar" />
+          <NavigationProperty Name="Kullanicilar" Relationship="AraçKiralamaModel.FK__Yorumlar__kullan__72C60C4A" FromRole="Yorumlar" ToRole="Kullanicilar" />
+        </EntityType>
+        <EntityType Name="odemeDetay">
+          <Key>
+            <PropertyRef Name="odeme_id" />
+            <PropertyRef Name="odeme_yontemi" />
+            <PropertyRef Name="tutar" />
+            <PropertyRef Name="kiralama_id" />
+            <PropertyRef Name="baslangic_tarih" />
+            <PropertyRef Name="bitis_tarih" />
+            <PropertyRef Name="kullanici_adi" />
+            <PropertyRef Name="email" />
+            <PropertyRef Name="arac_id" />
+            <PropertyRef Name="satici_id" />
+            <PropertyRef Name="marka" />
+            <PropertyRef Name="model" />
+            <PropertyRef Name="plaka" />
+          </Key>
+          <Property Name="odeme_id" Type="Int32" Nullable="false" />
+          <Property Name="odeme_yontemi" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="tutar" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="odeme_tarihi" Type="DateTime" Precision="3" />
+          <Property Name="kiralama_id" Type="Int32" Nullable="false" />
+          <Property Name="baslangic_tarih" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="bitis_tarih" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="kullanici_adi" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="arac_id" Type="Int32" Nullable="false" />
+          <Property Name="satici_id" Type="Int32" Nullable="false" />
+          <Property Name="marka" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="model" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="plaka" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK__Yorumlar__arac_i__71D1E811">
+          <End Type="AraçKiralamaModel.Araclar" Role="Araclar" Multiplicity="1" />
+          <End Type="AraçKiralamaModel.Yorumlar" Role="Yorumlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Araclar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Yorumlar">
+              <PropertyRef Name="arac_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Yorumlar__kullan__72C60C4A">
+          <End Type="AraçKiralamaModel.Kullanicilar" Role="Kullanicilar" Multiplicity="1" />
+          <End Type="AraçKiralamaModel.Yorumlar" Role="Yorumlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Yorumlar">
+              <PropertyRef Name="kullanici_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="MusteriFavori">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="musteri_id" Type="Int32" Nullable="false" />
+          <Property Name="arac_id" Type="Int32" Nullable="false" />
+          <Property Name="eklenme_tarihi" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Araclar" Relationship="AraçKiralamaModel.FK__MusteriFa__arac___3E1D39E1" FromRole="MusteriFavori" ToRole="Araclar" />
+          <NavigationProperty Name="Kullanicilar" Relationship="AraçKiralamaModel.FK__MusteriFa__muste__3D2915A8" FromRole="MusteriFavori" ToRole="Kullanicilar" />
+        </EntityType>
+        <EntityType Name="musterilerFavori">
+          <Key>
+            <PropertyRef Name="musteri_id" />
+            <PropertyRef Name="id" />
+            <PropertyRef Name="satici_id" />
+            <PropertyRef Name="marka" />
+            <PropertyRef Name="model" />
+            <PropertyRef Name="plaka" />
+            <PropertyRef Name="fiyat" />
+            <PropertyRef Name="durum" />
+          </Key>
+          <Property Name="musteri_id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="satici_id" Type="Int32" Nullable="false" />
+          <Property Name="marka" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="model" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="plaka" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="fiyat" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="durum" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="resim_url" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="aciklama" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="eklenme_tarihi" Type="DateTime" Precision="3" />
+          <Property Name="puan" Type="Decimal" Precision="3" Scale="2" />
+          <Property Name="sonBakim" Type="DateTime" Precision="3" />
+        </EntityType>
+        <Association Name="FK__MusteriFa__arac___3E1D39E1">
+          <End Type="AraçKiralamaModel.Araclar" Role="Araclar" Multiplicity="1" />
+          <End Type="AraçKiralamaModel.MusteriFavori" Role="MusteriFavori" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Araclar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="MusteriFavori">
+              <PropertyRef Name="arac_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MusteriFa__muste__3D2915A8">
+          <End Type="AraçKiralamaModel.Kullanicilar" Role="Kullanicilar" Multiplicity="1" />
+          <End Type="AraçKiralamaModel.MusteriFavori" Role="MusteriFavori" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kullanicilar">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="MusteriFavori">
+              <PropertyRef Name="musteri_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AraçKiralamaModelStoreContainer" CdmEntityContainer="AraçKiralamaSistemiEntities">
+          <EntitySetMapping Name="Araclar">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.Araclar">
+              <MappingFragment StoreEntitySet="Araclar">
+                <ScalarProperty Name="sonBakim" ColumnName="sonBakim" />
+                <ScalarProperty Name="puan" ColumnName="puan" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="satici_id" ColumnName="satici_id" />
+                <ScalarProperty Name="marka" ColumnName="marka" />
+                <ScalarProperty Name="model" ColumnName="model" />
+                <ScalarProperty Name="plaka" ColumnName="plaka" />
+                <ScalarProperty Name="fiyat" ColumnName="fiyat" />
+                <ScalarProperty Name="durum" ColumnName="durum" />
+                <ScalarProperty Name="resim_url" ColumnName="resim_url" />
+                <ScalarProperty Name="aciklama" ColumnName="aciklama" />
+                <ScalarProperty Name="eklenme_tarihi" ColumnName="eklenme_tarihi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BakimKayitlari">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.BakimKayitlari">
+              <MappingFragment StoreEntitySet="BakimKayitlari">
+                <ScalarProperty Name="sonrakiBakim_tarihi" ColumnName="sonrakiBakim_tarihi" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="arac_id" ColumnName="arac_id" />
+                <ScalarProperty Name="satici_id" ColumnName="satici_id" />
+                <ScalarProperty Name="aciklama" ColumnName="aciklama" />
+                <ScalarProperty Name="bakim_tarihi" ColumnName="bakim_tarihi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KiralamaIslemleri">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.KiralamaIslemleri">
+              <MappingFragment StoreEntitySet="KiralamaIslemleri">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="arac_id" ColumnName="arac_id" />
+                <ScalarProperty Name="kullanici_id" ColumnName="kullanici_id" />
+                <ScalarProperty Name="baslangic_tarih" ColumnName="baslangic_tarih" />
+                <ScalarProperty Name="bitis_tarih" ColumnName="bitis_tarih" />
+                <ScalarProperty Name="durum" ColumnName="durum" />
+                <ScalarProperty Name="olusturma_tarihi" ColumnName="olusturma_tarihi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kullanicilar">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.Kullanicilar">
+              <MappingFragment StoreEntitySet="Kullanicilar">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="kullanici_adi" ColumnName="kullanici_adi" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="sifre" ColumnName="sifre" />
+                <ScalarProperty Name="rol" ColumnName="rol" />
+                <ScalarProperty Name="kayit_tarihi" ColumnName="kayit_tarihi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OdemeIslemleri">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.OdemeIslemleri">
+              <MappingFragment StoreEntitySet="OdemeIslemleri">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="kiralama_id" ColumnName="kiralama_id" />
+                <ScalarProperty Name="odeme_yontemi" ColumnName="odeme_yontemi" />
+                <ScalarProperty Name="tutar" ColumnName="tutar" />
+                <ScalarProperty Name="odeme_tarihi" ColumnName="odeme_tarihi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="kiralananArac">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.kiralananArac">
+              <MappingFragment StoreEntitySet="kiralananArac">
+                <ScalarProperty Name="satici_adi" ColumnName="satici_adi" />
+                <ScalarProperty Name="satici_id" ColumnName="satici_id" />
+                <ScalarProperty Name="kiralama_id" ColumnName="kiralama_id" />
+                <ScalarProperty Name="kullanici_id" ColumnName="kullanici_id" />
+                <ScalarProperty Name="kullanici_adi" ColumnName="kullanici_adi" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="arac_id" ColumnName="arac_id" />
+                <ScalarProperty Name="marka" ColumnName="marka" />
+                <ScalarProperty Name="model" ColumnName="model" />
+                <ScalarProperty Name="plaka" ColumnName="plaka" />
+                <ScalarProperty Name="fiyat" ColumnName="fiyat" />
+                <ScalarProperty Name="durum" ColumnName="durum" />
+                <ScalarProperty Name="resim_url" ColumnName="resim_url" />
+                <ScalarProperty Name="aciklama" ColumnName="aciklama" />
+                <ScalarProperty Name="eklenme_tarihi" ColumnName="eklenme_tarihi" />
+                <ScalarProperty Name="baslangic_tarih" ColumnName="baslangic_tarih" />
+                <ScalarProperty Name="bitis_tarih" ColumnName="bitis_tarih" />
+                <ScalarProperty Name="kiralama_durumu" ColumnName="kiralama_durumu" />
+                <ScalarProperty Name="kiralama_tarihi" ColumnName="kiralama_tarihi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Yorumlar">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.Yorumlar">
+              <MappingFragment StoreEntitySet="Yorumlar">
+                <ScalarProperty Name="tarih" ColumnName="tarih" />
+                <ScalarProperty Name="puan" ColumnName="puan" />
+                <ScalarProperty Name="yorum" ColumnName="yorum" />
+                <ScalarProperty Name="kullanici_id" ColumnName="kullanici_id" />
+                <ScalarProperty Name="arac_id" ColumnName="arac_id" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="odemeDetay">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.odemeDetay">
+              <MappingFragment StoreEntitySet="odemeDetay">
+                <ScalarProperty Name="plaka" ColumnName="plaka" />
+                <ScalarProperty Name="model" ColumnName="model" />
+                <ScalarProperty Name="marka" ColumnName="marka" />
+                <ScalarProperty Name="satici_id" ColumnName="satici_id" />
+                <ScalarProperty Name="arac_id" ColumnName="arac_id" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="kullanici_adi" ColumnName="kullanici_adi" />
+                <ScalarProperty Name="bitis_tarih" ColumnName="bitis_tarih" />
+                <ScalarProperty Name="baslangic_tarih" ColumnName="baslangic_tarih" />
+                <ScalarProperty Name="kiralama_id" ColumnName="kiralama_id" />
+                <ScalarProperty Name="odeme_tarihi" ColumnName="odeme_tarihi" />
+                <ScalarProperty Name="tutar" ColumnName="tutar" />
+                <ScalarProperty Name="odeme_yontemi" ColumnName="odeme_yontemi" />
+                <ScalarProperty Name="odeme_id" ColumnName="odeme_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MusteriFavori">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.MusteriFavori">
+              <MappingFragment StoreEntitySet="MusteriFavori">
+                <ScalarProperty Name="eklenme_tarihi" ColumnName="eklenme_tarihi" />
+                <ScalarProperty Name="arac_id" ColumnName="arac_id" />
+                <ScalarProperty Name="musteri_id" ColumnName="musteri_id" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="musterilerFavori">
+            <EntityTypeMapping TypeName="AraçKiralamaModel.musterilerFavori">
+              <MappingFragment StoreEntitySet="musterilerFavori">
+                <ScalarProperty Name="sonBakim" ColumnName="sonBakim" />
+                <ScalarProperty Name="puan" ColumnName="puan" />
+                <ScalarProperty Name="eklenme_tarihi" ColumnName="eklenme_tarihi" />
+                <ScalarProperty Name="aciklama" ColumnName="aciklama" />
+                <ScalarProperty Name="resim_url" ColumnName="resim_url" />
+                <ScalarProperty Name="durum" ColumnName="durum" />
+                <ScalarProperty Name="fiyat" ColumnName="fiyat" />
+                <ScalarProperty Name="plaka" ColumnName="plaka" />
+                <ScalarProperty Name="model" ColumnName="model" />
+                <ScalarProperty Name="marka" ColumnName="marka" />
+                <ScalarProperty Name="satici_id" ColumnName="satici_id" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="musteri_id" ColumnName="musteri_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

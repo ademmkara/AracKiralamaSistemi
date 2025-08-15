@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Admin Paneli</title>
+
+
+    <link href="~/Util/css/styles.css" rel="stylesheet" />
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    @RenderSection("Styles", required: false)
+
+</head>
+<body>
+
+
+    <div class="sidebar">
+        <h5 class="text-center py-3 border-bottom">Admin Panel</h5>
+        <a href="/Admin/Index"><i class="fas fa-home"></i> Anasayfa</a>
+        <a href="/Admin/Kullanicilar"><i class="fas fa-users"></i> Kullanıcılar</a>
+        <a href="/Aracs/List"><i class="fas fa-car"></i> Araçlar</a>
+        <a href="/Admin/Kiralama"><i class="fas fa-calendar-check"></i> Kiralamalar</a>
+        <a href="/Admin/Odemeler"><i class="fas fa-credit-card"></i> Ödemeler</a>
+        <a href="/Admin/Profilim"><i class="fas fa-user"></i> Profilim</a>
+
+        <a href="/Giris/Index" class="text-danger"><i class="fas fa-sign-out-alt"></i> Çıkış</a>
+    </div>
+
+
+    <div class="topbar">
+        <span class="fw-semibold">Hoş geldiniz, @Session["KullaniciAdi"]</span>
+    </div>
+
+
+    <div class="content">
+        @RenderBody()
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

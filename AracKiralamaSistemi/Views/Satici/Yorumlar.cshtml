@@ -1,0 +1,46 @@
+﻿@model List<AracKiralamaSistemi.Models.AracYorumOrtalamalari>
+@{
+    ViewBag.Title = "Araç Yorumları";
+    Layout = "~/Views/Shared/_LayoutSatici.cshtml";
+}
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @TempData["Mesaj"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+<h2 class="mb-4">🚗 Araçlarınıza Yapılan Yorumlar</h2>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Henüz yorum yapılmamış.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Araç</th>
+                <th>Plaka</th>
+                <th>Yorum</th>
+                <th>Puan</th>
+                <th>Ortalama Puan</th>
+                <th>Tarih</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Marka @item.Model</td>
+                    <td>@item.Plaka</td>
+                    <td>@item.Yorum</td>
+                    <td>@item.Puan</td>
+                    <td>@(item.OrtalamaPuan.ToString("0.0") ?? "-")</td>
+                    <td>@item.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

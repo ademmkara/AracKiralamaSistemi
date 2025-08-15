@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="8151b02146a944ca9cc8ddde98301d24" Name="Diagram1">
+        <EntityTypeShape EntityType="AraçKiralamaModel.Araclar" Width="1.5" PointX="3" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AraçKiralamaModel.BakimKayitlari" Width="1.5" PointX="5.25" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AraçKiralamaModel.KiralamaIslemleri" Width="1.5" PointX="8.25" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="AraçKiralamaModel.Kullanicilar" Width="1.5" PointX="0.75" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="AraçKiralamaModel.OdemeIslemleri" Width="1.5" PointX="10.5" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AraçKiralamaModel.kiralananArac" Width="1.5" PointX="5.75" PointY="6.75" IsExpanded="true" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__Araclar__satici___37A5467C" ManuallyRouted="false" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__Araclar__satici___3D5E1FD2" ManuallyRouted="false" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__BakimKayi__arac___3B75D760" ManuallyRouted="false" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__KiralamaI__arac___38996AB5" ManuallyRouted="false" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__BakimKayi__satic__3C69FB99" ManuallyRouted="false" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__KiralamaI__kulla__398D8EEE" ManuallyRouted="false" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__OdemeIsle__kiral__3A81B327" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="AraçKiralamaModel.Yorumlar" Width="1.5" PointX="6.5" PointY="0.5" />
+        <EntityTypeShape EntityType="AraçKiralamaModel.odemeDetay" Width="1.5" PointX="2.75" PointY="6.875" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__Yorumlar__arac_i__71D1E811" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__Yorumlar__kullan__72C60C4A" />
+        <EntityTypeShape EntityType="AraçKiralamaModel.MusteriFavori" Width="1.5" PointX="8.25" PointY="6.375" />
+        <EntityTypeShape EntityType="AraçKiralamaModel.musterilerFavori" Width="1.5" PointX="8.375" PointY="9.75" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__MusteriFa__arac___3E1D39E1" />
+        <AssociationConnector Association="AraçKiralamaModel.FK__MusteriFa__muste__3D2915A8" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

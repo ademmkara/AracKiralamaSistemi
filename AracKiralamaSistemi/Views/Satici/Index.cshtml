@@ -1,0 +1,28 @@
+﻿@{
+    ViewBag.Title = "Satıcı Paneli";
+    Layout = "~/Views/Shared/_LayoutSatici.cshtml";
+}
+
+
+
+<h2>Hoş Geldiniz, Sayın @Session["KullaniciAdi"]!</h2>
+<p class="text-muted"> Satıcı Paneline giriş yaptınız, Sol taraftan işlemlerinizi sağlayabilirsiniz.</p>
+@section Styles {
+    <style>
+        body {
+            background-image: url('/Content/Ases.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+        }
+
+        .card {
+            background-color: rgba(0, 0, 0, 0.5) !important;
+        }
+
+            h2, .card .text-value, .card div, h4 {
+                color: white !important;
+            }
+    </style>
+}

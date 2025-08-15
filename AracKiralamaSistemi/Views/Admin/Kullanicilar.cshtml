@@ -1,0 +1,42 @@
+﻿@model List<AracKiralamaSistemi.Models.Kullanicilar>
+@{
+    ViewBag.Title = "Kullanıcılar";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="mt-4 mb-4">Kullanıcı Listesi</h2>
+@if (TempData["SilmeHatasi"] != null)
+{
+    <div class="alert alert-danger">@TempData["SilmeHatasi"]</div>
+}
+
+<table class="table table-bordered">
+    <thead class=" table-dark">
+        <tr>
+            <th>Kullanıcı Adı</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Kayıt Tarihi</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>@k.kullanici_adi</td>
+                <td>@k.email</td>
+                <td>@(k.rol == "A" ? "Admin" : k.rol == "S" ? "Satıcı" : "Müşteri")</td>
+                <td>@(k.kayit_tarihi?.ToString("dd.MM.yyyy"))</td>
+                <td>
+                    <a href="@Url.Action("KullaniciSil", "Admin", new { id = k.id })"
+                       onclick="return confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?');"
+                       class="btn btn-danger btn-sm">
+                        Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

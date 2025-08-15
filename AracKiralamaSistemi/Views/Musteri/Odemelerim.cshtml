@@ -1,0 +1,47 @@
+﻿@model List<AracKiralamaSistemi.Models.odemeDetay>
+
+@{
+    ViewBag.Title = "Ödeme Geçmişim";
+    Layout = "~/Views/Shared/_LayoutMusteri.cshtml";
+}
+
+<h2 class="mb-4">Ödeme Geçmişiniz</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">Henüz bir ödeme bulunmamaktadır.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Ödeme ID</th>
+                <th>Yöntem</th>
+                <th>Tutar</th>
+                <th>Ödeme Tarihi</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th>Marka</th>
+                <th>Model</th>
+                <th>Plaka</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var odeme in Model)
+            {
+                <tr>
+                    <td>@odeme.odeme_id</td>
+                    <td>@odeme.odeme_yontemi</td>
+                    <td>₺@odeme.tutar.ToString("N2")</td>
+                    <td>@(Convert.ToDateTime(odeme.odeme_tarihi))</td>
+                    <td>@(Convert.ToDateTime(odeme.baslangic_tarih.ToString("dd.MM.yyyy")))</td>
+                    <td>@(Convert.ToDateTime(odeme.bitis_tarih.ToString("dd.MM.yyyy")))</td>
+                    <td>@odeme.marka</td>
+                    <td>@odeme.model</td>
+                    <td>@odeme.plaka</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
